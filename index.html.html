@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, initial-scale=1.0">
+    <title>Professional Gaming Clan Presentation</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'AlimamaShuHeiTi-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/AlimamaShuHeiTi-Bold.otf');
+        }
+        @font-face {
+            font-family: 'MiSans-Regular';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Regular.ttf');
+        }
+        @font-face {
+            font-family: 'MiSans-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Bold.ttf');
+        }
+        @font-face {
+            font-family: 'MiSans-Medium';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/MiSans-Medium.ttf');
+        }
+
+        :root {
+            --primary-red: #E60012;
+            --dark-red: #8a0000;
+            --bg-black: #050505;
+            --bg-dark-gray: #0f0f0f;
+            --text-white: #ffffff;
+            --text-gray: #a0a0a0;
+            --border-color: #333333;
+            --accent-glow: rgba(230, 0, 18, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            background-color: var(--bg-black);
+            font-family: 'MiSans-Regular', sans-serif;
+            color: var(--text-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 1920px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Common Slide Styles */
+        .slide {
+            width: 1920px;
+            height: 1080px;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--bg-black);
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            border-bottom: 2px solid var(--primary-red);
+            padding: 80px 120px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .slide::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 72px;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(to right, #fff, #999);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 6px;
+            background-color: var(--primary-red);
+            transform: skewX(-20deg);
+        }
+
+        .text-body {
+            font-size: 24px;
+            line-height: 1.6;
+            color: var(--text-gray);
+            max-width: 800px;
+        }
+
+        /* Logo positioning */
+        .logo-header {
+            position: absolute;
+            top: 60px;
+            right: 120px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .logo-header img {
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-header span {
+            font-family: 'AlimamaShuHeiTi-Bold';
+            font-size: 24px;
+            color: var(--text-white);
+            letter-spacing: 2px;
+        }
+
+        /* Slide 1 - Title */
+        .slide-title {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1a0505 0%, var(--bg-black) 70%);
+        }
+
+        .title-logo-container {
+            width: 600px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title-logo-container img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(230, 0, 18, 0.3));
+        }
+
+        .main-title {
+            font-size: 32px;
+            letter-spacing: 12px;
+            color: var(--primary-red);
+            margin-top: 20px;
+            font-family: 'MiSans-Bold';
+        }
+
+        .sub-title {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-top: 10px;
+            letter-spacing: 4px;
+            opacity: 0.7;
+        }
+
+        /* Slide 2 - About */
+        .slide-about .content-wrapper {
+            display: flex;
+            height: 100%;
+            align-items: center;
+            gap: 100px;
+            margin-top: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+
+        .about-visual {
+            flex: 1;
+            height: 500px;
+            position: relative;
+            background: linear-gradient(135deg, #111, #000);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--primary-red);
+            opacity: 0.3;
+            clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+            transform: translate(10px, 10px);
+            z-index: -1;
+        }
+        
+        .about-visual img {
+            width: 60%;
+            opacity: 0.8;
+        }
+
+        /* Slide 3 - Mission */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+            height: 100%;
+        }
+
+        .mission-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid #222;
+            padding: 50px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .mission-card:hover {
+            border-color: var(--primary-red);
+            background: linear-gradient(180deg, rgba(230,0,18,0.05) 0%, rgba(0,0,0,0) 100%);
+        }
+
+        .mission-icon {
+            font-size: 60px;
+            color: var(--primary-red);
+            margin-bottom: 30px;
+        }
+
+        .mission-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-family: 'AlimamaShuHeiTi-Bold';
+        }
+
+        .mission-desc {
+            font-size: 20px;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* Slide 4 - Team */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .member-card {
+            background: #0a0a0a;
+            height: 550px;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+            group: hover;
+        }
+
+        .member-img-placeholder {
+            width: 100%;
+            height: 350px;
+            background: #151515;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .member-img-placeholder i {
+            font-size: 80px;
+            color: #333;
+        }
+
+        .member-info {
+            padding: 25px;
+            position: relative;
+        }
+        
+        .member-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25px;
+            width: 40px;
+            height: 4px;
+            background-color: var(--primary-red);
+        }
+
+        .member-name {
+            font-size: 28px;
+            font-family: 'MiSans-Bold';
+            color: #fff;
+            margin-top: 10px;
+        }
+
+        .member-role {
+            font-size: 18px;
+            color: var(--primary-red);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .member-stats {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Slide 5 - Achievements */
+        .achievements-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            margin-top: 40px;
+            padding-bottom: 80px;
+        }
+
+        .stat-block {
+            text-align: center;
+            position: relative;
+            padding: 40px;
+            border: 1px solid transparent;
+            width: 30%;
+        }
+        
+        .stat-block::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-red);
+        }
+
+        .stat-icon {
+            font-size: 80px;
+            color: #333;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .stat-number {
+            font-size: 120px;
+            font-family: 'AlimamaShuHeiTi-Bold';
+            color: var(--primary-red);
+            line-height: 1;
+            text-shadow: 0 0 30px rgba(230,0,18,0.2);
+        }
+
+        .stat-label {
+            font-size: 24px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            font-family: 'MiSans-Bold';
+        }
+
+        /* Slide 6 - Contact */
+        .contact-layout {
+            display: flex;
+            margin-top: 60px;
+            height: 100%;
+            gap: 80px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: rgba(255,255,255,0.02);
+            padding: 30px;
+            border-left: 4px solid var(--primary-red);
+        }
+
+        .contact-item i {
+            font-size: 40px;
+            color: var(--primary-red);
+        }
+
+        .contact-text h4 {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 5px;
+            font-family: 'MiSans-Bold';
+        }
+
+        .contact-text p {
+            font-size: 20px;
+            color: var(--text-gray);
+        }
+
+        .contact-map {
+            flex: 1;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNTA1MDUiLz48Y2lyY2xlIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjIiIGZpbGw9IiMzMzMiLz48L3N2Zz4='); /* Placeholder for map pattern, using css gradient instead */
+            background: radial-gradient(circle, #222 1px, transparent 1px);
+            background-size: 30px 30px;
+            border: 1px solid #333;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-map::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 2px dashed var(--primary-red);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Slide 7 - Thank You */
+        .slide-end {
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .end-title {
+            font-size: 140px;
+            color: var(--text-white);
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 0px var(--dark-red);
+        }
+
+        .end-subtitle {
+            font-size: 36px;
+            color: var(--primary-red);
+            letter-spacing: 10px;
+            font-family: 'MiSans-Bold';
+        }
+
+        .end-footer {
+            position: absolute;
+            bottom: 80px;
+            font-size: 20px;
+            color: #444;
+            letter-spacing: 2px;
+        }
+
+        /* Tech Elements */
+        .tech-corner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--primary-red);
+            opacity: 0.6;
+        }
+        .tl { top: 40px; left: 40px; border-right: none; border-bottom: none; }
+        .tr { top: 40px; right: 40px; border-left: none; border-bottom: none; }
+        .bl { bottom: 40px; left: 40px; border-right: none; border-top: none; }
+        .br { bottom: 40px; right: 40px; border-left: none; border-top: none; }
+
+        .slide-number {
+            position: absolute;
+            bottom: 40px;
+            right: 60px;
+            font-size: 24px;
+            color: #333;
+            font-family: 'AlimamaShuHeiTi-Bold';
+        }
+        
+        .slide-number span {
+            color: var(--primary-red);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Slide 1: Title -->
+        <section class="slide slide-title">
+            <div class="tech-corner tl"></div>
+            <div class="tech-corner tr"></div>
+            <div class="tech-corner bl"></div>
+            <div class="tech-corner br"></div>
+            
+            <div class="title-logo-container">
+                <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="SIGN Logo">
+            </div>
+            
+            <h1 class="main-title">PROFESSIONAL GAMING CLAN PRESENTATION</h1>
+            <div class="sub-title">ESTABLISHED 2023 | GLOBAL ESPORTS ORGANIZATION</div>
+            
+            <div class="slide-number">01 / <span>07</span></div>
+        </section>
+
+        <!-- Slide 2: About Us -->
+        <section class="slide slide-about">
+            <div class="logo-header">
+                <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="Logo">
+                <span>SIGN</span>
+            </div>
+            
+            <h2>ABOUT SIGN</h2>
+            
+            <div class="content-wrapper">
+                <div class="about-text">
+                    <p class="text-body">
+                        SIGN is a premier esports organization dedicated to excellence in competitive gaming. Founded on the principles of strategy, integrity, and relentless pursuit of victory, we have established ourselves as a dominant force in the global arena.
+                    </p>
+                    <p class="text-body">
+                        Our team consists of elite athletes, visionary strategists, and passionate content creators working in unison to redefine the boundaries of digital sports entertainment. We are not just a team; we are a legacy in the making.
+                    </p>
+                    <div style="margin-top: 40px; display: flex; gap: 20px;">
+                        <div style="background: #1a1a1a; padding: 20px 40px; border-left: 3px solid var(--primary-red);">
+                            <div style="font-size: 32px; font-family: 'AlimamaShuHeiTi-Bold'; color: #fff;">50+</div>
+                            <div style="font-size: 14px; color: #888;">PRO PLAYERS</div>
+                        </div>
+                        <div style="background: #1a1a1a; padding: 20px 40px; border-left: 3px solid var(--primary-red);">
+                            <div style="font-size: 32px; font-family: 'AlimamaShuHeiTi-Bold'; color: #fff;">12</div>
+                            <div style="font-size: 14px; color: #888;">COUNTRIES</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="Logo Visual">
+                </div>
+            </div>
+            <div class="slide-number">02 / <span>07</span></div>
+        </section>
+
+        <!-- Slide 3: Our Mission -->
+        <section class="slide">
+            <div class="logo-header">
+                <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="Logo">
+                <span>SIGN</span>
+            </div>
+            
+            <h2>OUR MISSION</h2>
+            
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <i class="ri-crosshair-2-line mission-icon"></i>
+                    <h3 class="mission-title">DOMINATE</h3>
+                    <p class="mission-desc">To secure top-tier placements in all major competitive leagues and tournaments worldwide, setting the standard for performance.</p>
+                </div>
+                <div class="mission-card">
+                    <i class="ri-group-line mission-icon"></i>
+                    <h3 class="mission-title">INSPIRE</h3>
+                    <p class="mission-desc">To cultivate a supportive and engaging community that empowers the next generation of gamers to pursue their dreams.</p>
+                </div>
+                <div class="mission-card">
+                    <i class="ri-lightbulb-flash-line mission-icon"></i>
+                    <h3 class="mission-title">INNOVATE</h3>
+                    <p class="mission-desc">To pioneer new strategies and content formats that push the esports industry forward into new frontiers.</p>
+                </div>
+            </div>
+            <div class="slide-number">03 / <span>07</span></div>
+        </section>
+
+        <!-- Slide 4: Team Members -->
+        <section class="slide">
+            <div class="logo-header">
+                <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="Logo">
+                <span>SIGN</span>
+            </div>
+            
+            <h2>ACTIVE ROSTER</h2>
+            
+            <div class="team-grid">
+                <!-- Member 1 -->
+                <div class="member-card">
+                    <div class="member-img-placeholder">
+                        <i class="ri-user-3-line"></i>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">PHANTOM</div>
+                        <div class="member-role">TEAM CAPTAIN</div>
+                        <div class="member-stats">
+                            <span><i class="ri-sword-line"></i> ASSAULT</span>
+                            <span><i class="ri-star-line"></i> K/D 2.4</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Member 2 -->
+                <div class="member-card">
+                    <div class="member-img-placeholder">
+                        <i class="ri-user-3-line"></i>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">VIPER</div>
+                        <div class="member-role">MAIN SNIPER</div>
+                        <div class="member-stats">
+                            <span><i class="ri-focus-3-line"></i> RECON</span>
+                            <span><i class="ri-star-line"></i> K/D 3.1</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Member 3 -->
+                <div class="member-card">
+                    <div class="member-img-placeholder">
+                        <i class="ri-user-3-line"></i>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">SHADOW</div>
+                        <div class="member-role">SUPPORT</div>
+                        <div class="member-stats">
+                            <span><i class="ri-shield-line"></i> TACTICIAN</span>
+                            <span><i class="ri-star-line"></i> AST 15.2</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Member 4 -->
+                <div class="member-card">
+                    <div class="member-img-placeholder">
+                        <i class="ri-user-3-line"></i>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">BLAZE</div>
+                        <div class="member-role">ENTRY FRAGGER</div>
+                        <div class="member-stats">
+                            <span><i class="ri-flashlight-line"></i> AGGRESSIVE</span>
+                            <span><i class="ri-star-line"></i> DMG 4500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">04 / <span>07</span></div>
+        </section>
+
+        <!-- Slide 5: Achievements -->
+        <section class="slide">
+            <div class="logo-header">
+                <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="Logo">
+                <span>SIGN</span>
+            </div>
+            
+            <h2>ACHIEVEMENTS</h2>
+            
+            <div class="achievements-wrapper">
+                <div class="stat-block">
+                    <i class="ri-trophy-line stat-icon"></i>
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Championships Won</div>
+                </div>
+                <div class="stat-block">
+                    <i class="ri-medal-line stat-icon"></i>
+                    <div class="stat-number">128</div>
+                    <div class="stat-label">Podium Finishes</div>
+                </div>
+                <div class="stat-block">
+                    <i class="ri-group-line stat-icon"></i>
+                    <div class="stat-number">2.5M</div>
+                    <div class="stat-label">Global Fanbase</div>
+                </div>
+            </div>
+            <div class="slide-number">05 / <span>07</span></div>
+        </section>
+
+        <!-- Slide 6: Contact -->
+        <section class="slide">
+            <div class="logo-header">
+                <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="Logo">
+                <span>SIGN</span>
+            </div>
+            
+            <h2>CONNECT WITH US</h2>
+            
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="ri-mail-send-line"></i>
+                        <div class="contact-text">
+                            <h4>Business Inquiries</h4>
+                            <p>partnerships@signclan.gg</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="ri-twitter-x-line"></i>
+                        <div class="contact-text">
+                            <h4>Twitter / X</h4>
+                            <p>@SIGNClanOfficial</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="ri-discord-line"></i>
+                        <div class="contact-text">
+                            <h4>Discord Community</h4>
+                            <p>discord.gg/signclan</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="ri-youtube-line"></i>
+                        <div class="contact-text">
+                            <h4>YouTube Content</h4>
+                            <p>youtube.com/SIGNTV</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-map">
+                    <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="Map Overlay" style="width: 100px; opacity: 0.5;">
+                </div>
+            </div>
+            <div class="slide-number">06 / <span>07</span></div>
+        </section>
+
+        <!-- Slide 7: Thank You -->
+        <section class="slide slide-end">
+            <div class="tech-corner tl"></div>
+            <div class="tech-corner tr"></div>
+            <div class="tech-corner bl"></div>
+            <div class="tech-corner br"></div>
+
+            <div class="end-title">THANK YOU</div>
+            <div class="end-subtitle">ANY QUESTIONS?</div>
+
+            <div class="title-logo-container" style="width: 200px; margin-top: 60px;">
+                <img src="https://a.lovart.ai/artifacts/user/ZKAUDm1TCIySg7Yp.png" alt="SIGN Logo">
+            </div>
+            
+            <div class="end-footer">© 2023 SIGN CLAN. ALL RIGHTS RESERVED.</div>
+            <div class="slide-number">07 / <span>07</span></div>
+        </section>
+
+    </div>
+</body>
+</html>
